@@ -20,7 +20,7 @@ function source_values() {
   local app_values="${2?Missing app values file}"
   local path_chart="${3?Missing path chart}"
   local name="${4?Missing name source}"
-  helm template -f "$app_values" -n iaadstestauthority "$path_chart" | NAME="$name" NAMESPACE="$namespace" yq 'select(.kind == "Application" and .metadata.name == strenv(NAMESPACE)) | .spec.sources[] | select(.chart == strenv(NAME)).helm.values'
+  helm template -f "$app_values" -n "$namespace" "$path_chart" | NAME="$name" NAMESPACE="$namespace" yq 'select(.kind == "Application" and .metadata.name == strenv(NAMESPACE)) | .spec.sources[] | select(.chart == strenv(NAME)).helm.values'
 }
 
 "$@"
