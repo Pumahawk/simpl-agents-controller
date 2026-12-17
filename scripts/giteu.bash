@@ -318,6 +318,10 @@ function pipeline_run() {
       sonar="1"
       shift
       ;;
+    --scan)
+      scan="1"
+      shift
+      ;;
     *)
       break
       ;;
@@ -332,6 +336,8 @@ function pipeline_run() {
     variables='[{"key":"RUN_RELEASE","value":"true"}]'
   elif [ "$sonar" == "1" ]; then
     variables='[{"key":"FORCE_SONAR","value":"true"}]'
+  elif [ "$scan" == "1" ]; then
+    variables='[{"key":"RUN_GITLAB_ULTIMATE_SCANS","value":"true"}]'
   fi
   prid="$(git_get_project_id)"
   c_giteu "projects/$prid/pipeline?ref=$ref" -X POST --data-raw "$(jq --argjson variables "$variables" -n '{"variables": $variables}')" | apiout -r '"\(.project_id) \(.iid) \(.web_url)"'
